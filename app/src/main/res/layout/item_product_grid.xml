@@ -21,7 +21,6 @@
             android:scaleType="centerCrop"
             tools:src="@drawable/product_tile_1" />
 
-        <!-- CheckBox для выбора (только в избранном) -->
         <CheckBox
             android:id="@+id/checkboxSelect"
             android:layout_width="24dp"

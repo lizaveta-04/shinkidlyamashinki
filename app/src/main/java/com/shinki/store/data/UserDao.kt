@@ -1,4 +1,3 @@
-// data/UserDao.kt
 package com.shinki.store.data
 
 import androidx.room.Dao

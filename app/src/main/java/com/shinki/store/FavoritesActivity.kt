@@ -18,7 +18,7 @@ import com.shinki.store.ui.FooterTab
 import com.shinki.store.ui.openProduct
 import com.shinki.store.ui.setupFooter
 import com.shinki.store.ui.setupHeader
-import com.shinki.store.ui.ProductGridAdapter  // ДОБАВИТЬ ЭТУ СТРОКУ
+import com.shinki.store.ui.ProductGridAdapter
 import kotlinx.coroutines.launch
 
 class FavoritesActivity : AppCompatActivity() {
@@ -65,24 +65,20 @@ class FavoritesActivity : AppCompatActivity() {
         binding.recyclerFavorites.layoutManager = GridLayoutManager(this, 3)
         binding.recyclerFavorites.adapter = adapter
 
-        // Кнопка "Перейти в каталог" из пустого состояния
         binding.btnGoToCatalogFromFavorites.setOnClickListener {
             startActivity(Intent(this, CatalogActivity::class.java))
         }
 
-        // Кнопка "Удалить выбранные"
         binding.btnDeleteSelected.setOnClickListener {
             if (selectedProducts.isNotEmpty()) {
                 showDeleteConfirmationDialog()
             }
         }
 
-        // Кнопка "Отменить выбор"
         binding.btnCancelSelection.setOnClickListener {
             exitSelectionMode()
         }
 
-        // Долгое нажатие для входа в режим выбора
         binding.recyclerFavorites.setOnLongClickListener {
             if (productsList.isNotEmpty()) {
                 enterSelectionMode()
@@ -131,8 +127,7 @@ class FavoritesActivity : AppCompatActivity() {
             adapter.submitList(productsList)
 
             updateEmptyState(productsList.isEmpty())
-
-            // Если нет товаров, выходим из режима выбора
+            
             if (productsList.isEmpty() && isSelectionMode) {
                 exitSelectionMode()
             }

@@ -13,7 +13,7 @@ import com.shinki.store.ui.EXTRA_PRODUCT_ID
 import com.shinki.store.ui.setupFooter
 import com.shinki.store.ui.setupHeader
 import com.shinki.store.ui.formatPriceRub
-import com.shinki.store.ui.productImageRes  // Добавить импорт
+import com.shinki.store.ui.productImageRes
 import com.shinki.store.ui.placeholderDrawableRes
 import kotlinx.coroutines.launch
 
@@ -73,7 +73,6 @@ class ItemActivity : AppCompatActivity() {
             binding.itemProductPrice.text = formatPriceRub(p.priceRub)
             binding.itemDescription.text = p.description
 
-            // ИСПРАВЛЕНО: используем реальную картинку товара
             val imageRes = p.productImageRes()
             binding.itemProductImage.setImageResource(imageRes)
         }

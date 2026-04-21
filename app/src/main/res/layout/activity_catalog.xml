@@ -104,7 +104,6 @@
                 android:textColor="@color/black"
                 android:textSize="9sp" />
 
-            <!-- Статус фильтра -->
             <TextView
                 android:id="@+id/tvFilterStatus"
                 android:layout_width="wrap_content"
@@ -117,7 +116,6 @@
                 android:alpha="0.7" />
         </LinearLayout>
 
-        <!-- Кнопка сброса фильтра -->
         <ImageView
             android:id="@+id/btnClearFilter"
             android:layout_width="14dp"

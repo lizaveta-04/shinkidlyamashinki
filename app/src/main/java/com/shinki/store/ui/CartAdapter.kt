@@ -49,7 +49,6 @@ class CartAdapter(
             binding.cartProductImage.setImageResource(product.productImageRes())
             binding.cartProductQuantity.text = quantity.toString()
 
-            // Управление видимостью CheckBox
             if (isSelectionMode()) {
                 binding.checkboxSelect.visibility = View.VISIBLE
                 binding.checkboxSelect.isChecked = isSelected(product)
@@ -61,31 +60,26 @@ class CartAdapter(
                 binding.checkboxSelect.setOnCheckedChangeListener(null)
             }
 
-            // Клик по товару для выбора в режиме выбора
             binding.root.setOnClickListener {
                 if (isSelectionMode()) {
                     binding.checkboxSelect.isChecked = !binding.checkboxSelect.isChecked
                 }
             }
 
-            // Увеличение количества
             binding.btnIncrease.setOnClickListener {
                 val newQuantity = quantity + 1
                 onQuantityChange(product, newQuantity)
             }
 
-            // Уменьшение количества
             binding.btnDecrease.setOnClickListener {
                 if (quantity > 1) {
                     val newQuantity = quantity - 1
                     onQuantityChange(product, newQuantity)
                 } else {
-                    // Если количество 1, показываем диалог удаления
                     onDeleteClick(product)
                 }
             }
 
-            // Кнопка удаления
             binding.btnDelete.setOnClickListener {
                 onDeleteClick(product)
             }

@@ -6,14 +6,8 @@ import androidx.core.content.ContextCompat
 import com.shinki.store.R
 import com.shinki.store.data.Product
 
-/**
- * Утилита для получения картинок товаров
- */
 object ImageUtils {
 
-    /**
-     * Получить Drawable по стилю товара (для плейсхолдеров)
-     */
     fun getPlaceholderDrawable(context: Context, imageStyle: Int): Drawable? {
         return when (imageStyle) {
             1 -> ContextCompat.getDrawable(context, R.drawable.product_tile_1)
@@ -23,10 +17,6 @@ object ImageUtils {
         }
     }
 
-    /**
-     * Получить реальную картинку товара по ID
-     * Здесь можно загружать из интернета или из ресурсов
-     */
     fun getProductImageResource(productId: Long): Int {
         return when (productId) {
             1L -> R.drawable.oil      // Масло

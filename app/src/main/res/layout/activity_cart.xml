@@ -21,7 +21,6 @@
         android:textColor="@color/black"
         android:textSize="16sp" />
 
-    <!-- Контейнер для корзины и пустого состояния -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -34,7 +33,6 @@
             android:paddingTop="8dp"
             tools:listitem="@layout/item_cart_row" />
 
-        <!-- Пустое состояние -->
         <LinearLayout
             android:id="@+id/emptyCartLayout"
             android:layout_width="match_parent"
@@ -88,7 +86,6 @@
 
     </FrameLayout>
 
-    <!-- Панель выбора (появляется при выборе товаров) -->
     <LinearLayout
         android:id="@+id/selectionBar"
         android:layout_width="match_parent"

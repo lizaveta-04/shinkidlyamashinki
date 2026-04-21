@@ -1,4 +1,3 @@
-// LoginActivity.kt
 package com.shinki.store
 
 import android.content.Intent
@@ -20,7 +19,6 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Проверка, есть ли уже авторизованный пользователь
         lifecycleScope.launch {
             val currentUser = db.userDao().getCurrentUser()
             if (currentUser != null) {
@@ -55,7 +53,6 @@ class LoginActivity : AppCompatActivity() {
             val user = db.userDao().getUserByPhone(phoneNumber)
 
             if (user != null && user.passwordHash == hashPassword(password)) {
-                // Обновляем статус входа
                 db.userDao().logoutAllUsers()
                 db.userDao().setLoggedIn(user.id)
 

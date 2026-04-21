@@ -1,6 +1,6 @@
 package com.shinki.store
 
-import android.content.Intent  // ЭТА СТРОКА НУЖНА!
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -83,7 +83,6 @@ class RegisterActivity : AppCompatActivity() {
 
                 if (userId > 0) {
                     Toast.makeText(this@RegisterActivity, "Регистрация успешна!", Toast.LENGTH_SHORT).show()
-                    // ИСПРАВЛЕНО: добавлен импорт Intent
                     startActivity(Intent(this@RegisterActivity, MainActivity::class.java))
                     finishAffinity()
                 } else {

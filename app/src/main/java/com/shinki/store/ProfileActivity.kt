@@ -77,12 +77,10 @@ class ProfileActivity : AppCompatActivity() {
         loadUserData()
     }
 
-    // ИСПРАВЛЕНО: используем setText() вместо .text =
     private fun loadUserData() {
         lifecycleScope.launch {
             val user = db.userDao().getCurrentUser()
             if (user != null) {
-                // Правильный способ для AppCompatEditText
                 binding.tvUserName.setText(user.fullName)
                 binding.tvUserPhone.setText(user.phoneNumber)
                 binding.tvUserEmail.setText(user.email)
@@ -93,7 +91,6 @@ class ProfileActivity : AppCompatActivity() {
         }
     }
 
-    // ИСПРАВЛЕНО: logout с правильным Toast
     private fun logout() {
         lifecycleScope.launch {
             db.userDao().logoutAllUsers()

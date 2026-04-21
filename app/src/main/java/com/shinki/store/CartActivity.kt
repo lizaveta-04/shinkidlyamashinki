@@ -164,9 +164,7 @@ class CartActivity : AppCompatActivity() {
     }
 
     private suspend fun updateQuantity(productId: Long, newQuantity: Int) {
-        // Сначала удаляем старую запись
         db.cartDao().deleteByProductId(productId)
-        // Добавляем с новым количеством
         db.cartDao().insert(CartItem(productId = productId, quantity = newQuantity))
         loadCart()
     }

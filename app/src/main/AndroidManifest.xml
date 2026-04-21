@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- ДОБАВИТЬ разрешение для интернета (для PostgreSQL) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
@@ -13,7 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ShinkiDlyaMashinki">
 
-        <!-- ИЗМЕНИТЬ: LoginActivity теперь LAUNCHER (главный экран) -->
         <activity
             android:name=".LoginActivity"
             android:exported="true">
@@ -23,12 +21,10 @@
             </intent-filter>
         </activity>
 
-        <!-- ДОБАВИТЬ: RegisterActivity -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
 
-        <!-- ИЗМЕНИТЬ: MainActivity больше НЕ LAUNCHER -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />

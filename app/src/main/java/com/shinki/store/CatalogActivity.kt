@@ -96,7 +96,6 @@ class CatalogActivity : AppCompatActivity() {
         }
     }
 
-    // Обновление отображения статуса сортировки
     private fun updateSortStatus() {
         val statusText = when (sortMode) {
             SortMode.NAME -> ""
@@ -107,7 +106,6 @@ class CatalogActivity : AppCompatActivity() {
         binding.btnClearSort.visibility = if (sortMode != SortMode.NAME) View.VISIBLE else View.GONE
     }
 
-    // Обновление отображения статуса фильтра
     private fun updateFilterStatus() {
         val statusText = when (filterMaxPrice) {
             null -> ""
@@ -120,7 +118,6 @@ class CatalogActivity : AppCompatActivity() {
         binding.btnClearFilter.visibility = if (filterMaxPrice != null) View.VISIBLE else View.GONE
     }
 
-    // Сброс сортировки
     private fun resetSort() {
         sortMode = SortMode.NAME
         updateSortStatus()
@@ -128,7 +125,6 @@ class CatalogActivity : AppCompatActivity() {
         Toast.makeText(this, "Сортировка сброшена", Toast.LENGTH_SHORT).show()
     }
 
-    // Сброс фильтра
     private fun resetFilter() {
         filterMaxPrice = null
         updateFilterStatus()
@@ -136,7 +132,6 @@ class CatalogActivity : AppCompatActivity() {
         Toast.makeText(this, "Фильтр сброшен", Toast.LENGTH_SHORT).show()
     }
 
-    // ДИАЛОГ СОРТИРОВКИ
     private fun showSortDialog() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_sort, null)
         val radioGroup = dialogView.findViewById<RadioGroup>(R.id.radioGroupSort)
@@ -176,8 +171,6 @@ class CatalogActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    // ДИАЛОГ ФИЛЬТРА
-    // ДИАЛОГ ФИЛЬТРА
     private fun showFilterDialog() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_filter, null)
         val seekBar = dialogView.findViewById<SeekBar>(R.id.priceSeekBar)
@@ -189,16 +182,13 @@ class CatalogActivity : AppCompatActivity() {
         val btnClear = dialogView.findViewById<Button>(R.id.btnClearFilter)
         val btnApply = dialogView.findViewById<Button>(R.id.btnApplyFilter)
 
-        // Максимальная цена для SeekBar (самый дорогой товар ~ 100 000)
         val maxProductPrice = 100000
         var currentMaxPrice = filterMaxPrice ?: maxProductPrice
 
-        // Устанавливаем прогресс SeekBar (прямое значение, без процентов)
         seekBar.max = maxProductPrice
         seekBar.progress = currentMaxPrice
         tvMaxPrice.text = formatPrice(currentMaxPrice)
 
-        // Обработчик SeekBar
         seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 currentMaxPrice = progress
@@ -208,7 +198,6 @@ class CatalogActivity : AppCompatActivity() {
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
 
-        // Быстрые кнопки
         btnPrice5k.setOnClickListener {
             currentMaxPrice = 5000
             seekBar.progress = 5000

@@ -1,4 +1,4 @@
-// data/User.kt
+
 package com.shinki.store.data
 
 import androidx.room.Entity
@@ -11,12 +11,11 @@ data class User(
     val fullName: String,
     val phoneNumber: String,
     val email: String,
-    val passwordHash: String, // В реальном приложении хэшируйте пароль
+    val passwordHash: String,
     val isLoggedIn: Boolean = false,
     val createdAt: Long = System.currentTimeMillis()
 )
 
-// data/LoginRequest.kt
 data class LoginRequest(
     val phoneNumber: String,
     val password: String

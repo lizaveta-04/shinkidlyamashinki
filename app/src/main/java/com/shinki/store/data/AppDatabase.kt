@@ -34,10 +34,8 @@ abstract class AppDatabase : RoomDatabase() {
                     .build().also { INSTANCE = it }
             }
 
-        // ИСПРАВЛЕНО: параметр переименован с 'database' на 'db' (соответствует супертипу)
         private val MIGRATION_1_2 = object : Migration(1, 2) {
-            override fun migrate(db: SupportSQLiteDatabase) {  // 'database' → 'db'
-                // Создаем таблицу users
+            override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("""
                     CREATE TABLE IF NOT EXISTS users (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -50,7 +48,6 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // Создаем индексы для быстрого поиска
                 db.execSQL("CREATE INDEX IF NOT EXISTS idx_users_phoneNumber ON users(phoneNumber)")
                 db.execSQL("CREATE INDEX IF NOT EXISTS idx_users_isLoggedIn ON users(isLoggedIn)")
             }

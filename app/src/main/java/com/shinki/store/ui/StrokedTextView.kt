@@ -7,10 +7,6 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatTextView
 import com.shinki.store.R
-
-/**
- * Заголовок с внешней обводкой: сначала рисуется stroke, затем заливка тем же контуром.
- */
 class StrokedTextView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -2,9 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <!-- #1D1818 @ 67% -->
     <color name="header_bar">#AB1D1818</color>
-    <!-- #1D1818 @ 61% -->
     <color name="footer_bar">#9C1D1818</color>
     <color name="button_gray">#FF757272</color>
     <color name="search_bg">#FFFFFFFF</color>

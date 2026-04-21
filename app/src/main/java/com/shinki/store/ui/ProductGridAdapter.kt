@@ -45,13 +45,9 @@ class ProductGridAdapter(
             binding.productName.text = product.name
             binding.productPrice.text = formatPriceRub(product.priceRub)
 
-            // ИСПРАВЛЕНО: используем реальную картинку товара
             val imageRes = product.productImageRes()
             binding.productImage.setImageResource(imageRes)
-            // Если нужно загружать из интернета, используйте Glide или Coil:
-            // Glide.with(binding.productImage.context).load(product.productImageUrl()).into(binding.productImage)
 
-            // Управление видимостью CheckBox
             if (isSelectionMode()) {
                 binding.checkboxSelect.visibility = View.VISIBLE
                 binding.checkboxSelect.isChecked = isSelected(product)
@@ -64,7 +60,6 @@ class ProductGridAdapter(
             }
 
 
-            // Обработчик клика
             binding.root.setOnClickListener {
                 if (isSelectionMode()) {
                     binding.checkboxSelect.isChecked = !binding.checkboxSelect.isChecked

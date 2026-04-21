@@ -15,7 +15,6 @@
         android:textColor="@color/black"
         android:paddingBottom="16dp" />
 
-    <!-- Максимальная цена -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -57,7 +56,6 @@
         android:max="100000"
         android:progress="100000" />
 
-    <!-- Быстрый выбор -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
