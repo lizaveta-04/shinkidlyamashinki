@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <FrameLayout
+        android:layout_width="@dimen/product_thumb"
+        android:layout_height="@dimen/product_thumb"
+        android:layout_gravity="center_horizontal">
+
+        <ImageView
+            android:id="@+id/productImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_product_thumb_border"
+            android:contentDescription="@null"
+            android:padding="1dp"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/product_tile_1" />
+
+        <!-- CheckBox для выбора (только в избранном) -->
+        <CheckBox
+            android:id="@+id/checkboxSelect"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="start|top"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            android:buttonTint="@color/black"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/btnFavorite"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/cd_favorites"
+            android:src="@drawable/ic_favorite_plus" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/productName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/anonymous_pro_regular"
+        android:gravity="center_horizontal"
+        android:maxLines="3"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="11sp"
+        tools:text="Масло моторное ЛУКОЙЛ Стандарт 10w40 5 л" />
+
+    <TextView
+        android:id="@+id/productPrice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/anonymous_pro_regular"
+        android:gravity="center_horizontal"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="11sp"
+        tools:text="1 199 ₽" />
+</LinearLayout>

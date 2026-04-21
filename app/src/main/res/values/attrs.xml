@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="StrokedTextView">
+        <attr name="textStrokeWidth" format="dimension" />
+        <attr name="textStrokeColor" format="color" />
+    </declare-styleable>
+</resources>

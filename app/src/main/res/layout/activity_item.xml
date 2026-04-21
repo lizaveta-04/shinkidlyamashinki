@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ItemActivity">
+
+    <include
+        android:id="@+id/includeHeader"
+        layout="@layout/include_app_header" />
+
+    <include
+        android:id="@+id/includeSearch"
+        layout="@layout/include_search_bar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="16dp">
+
+            <FrameLayout
+                android:layout_width="@dimen/product_detail_image"
+                android:layout_height="@dimen/product_detail_image"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    android:id="@+id/itemProductImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_product_detail_border"
+                    android:contentDescription="@null"
+                    android:padding="3dp"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/product_tile_1" />
+
+                <ImageButton
+                    android:id="@+id/itemBtnFavorite"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/cd_favorites"
+                    android:src="@drawable/ic_favorite_plus" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/itemProductName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                tools:text="Масло моторное ЛУКОЙЛ Стандарт 10w40 5 л" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/itemBtnAddCart"
+                    android:layout_width="@dimen/add_cart_icon"
+                    android:layout_height="@dimen/add_cart_icon"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_cart"
+                    android:src="@drawable/ic_add_to_cart" />
+
+                <TextView
+                    android:id="@+id/itemProductPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="@font/anonymous_pro_regular"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    tools:text="1 199 ₽" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/characteristics"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/itemDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                tools:text="Полусинтетическое масло..." />
+        </LinearLayout>
+    </ScrollView>
+
+    <include
+        android:id="@+id/includeFooter"
+        layout="@layout/include_app_footer" />
+</LinearLayout>

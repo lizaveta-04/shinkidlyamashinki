@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ProfileActivity">
+
+    <include
+        android:id="@+id/includeHeader"
+        layout="@layout/include_app_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:gravity="center"
+                android:text="@string/profile_title"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/profileAvatar"
+                android:layout_width="@dimen/profile_avatar"
+                android:layout_height="@dimen/profile_avatar"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:contentDescription="@string/cd_change_profile_photo"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/profile_avatar_default" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/about_me"
+                android:textColor="@color/black"
+                android:textSize="13sp" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/tvUserName"
+                android:layout_width="@dimen/line_width"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:hint="Елизавета Шемырева"
+                android:inputType="textPersonName"
+                android:paddingBottom="4dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black"
+                android:textSize="16sp"
+                android:importantForAutofill="no"
+                android:enabled="false" />
+
+            <View
+                android:layout_width="@dimen/line_width"
+                android:layout_height="1dp"
+                android:background="@color/black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/phone_label"
+                android:textColor="@color/black"
+                android:textSize="13sp" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/tvUserPhone"
+                android:layout_width="@dimen/line_width"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:hint="+7 (953) — *** — ** — **"
+                android:inputType="phone"
+                android:paddingBottom="4dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black"
+                android:textSize="16sp"
+                android:importantForAutofill="no"
+                android:enabled="false" />
+
+            <View
+                android:layout_width="@dimen/line_width"
+                android:layout_height="1dp"
+                android:background="@color/black" />
+
+            <!-- ДОБАВЛЕНО: Поле для Email -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="Email"
+                android:textColor="@color/black"
+                android:textSize="13sp" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/tvUserEmail"
+                android:layout_width="@dimen/line_width"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:hint="email@example.com"
+                android:inputType="textEmailAddress"
+                android:paddingBottom="4dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black"
+                android:textSize="16sp"
+                android:importantForAutofill="no"
+                android:enabled="false" />
+
+            <View
+                android:layout_width="@dimen/line_width"
+                android:layout_height="1dp"
+                android:background="@color/black" />
+
+            <Button
+                android:id="@+id/btnMyOrders"
+                android:layout_width="@dimen/main_button_width"
+                android:layout_height="@dimen/main_button_height"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_button_gray"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/my_orders"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnSettings"
+                android:layout_width="@dimen/main_button_width"
+                android:layout_height="@dimen/main_button_height"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_gray"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/settings"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                app:backgroundTint="@null" />
+
+            <!-- ДОБАВЛЕНО: Кнопка "Выйти" -->
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="@dimen/main_button_width"
+                android:layout_height="@dimen/main_button_height"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_button_gray"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="Выйти"
+                android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                app:backgroundTint="@null" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include
+        android:id="@+id/includeFooter"
+        layout="@layout/include_app_footer" />
+</LinearLayout>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".CatalogActivity">
+
+    <include
+        android:id="@+id/includeHeader"
+        layout="@layout/include_app_header" />
+
+    <include
+        android:id="@+id/includeSearch"
+        layout="@layout/include_search_bar" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/anonymous_pro_regular"
+        android:gravity="center"
+        android:text="@string/catalog_title"
+        android:textColor="@color/black"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:id="@+id/btnSort"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:background="?attr/selectableItemBackground"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="@dimen/sort_filter_icon"
+                android:layout_height="@dimen/sort_filter_icon"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_sort_arrows" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/sort"
+                android:textColor="@color/black"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/tvSortStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text=""
+                android:textColor="@color/black"
+                android:textSize="9sp"
+                android:alpha="0.7" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnClearSort"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/ic_clear"
+            android:contentDescription="Сбросить сортировку"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/btnFilter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical|end"
+            android:orientation="horizontal"
+            android:background="?attr/selectableItemBackground"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="@dimen/sort_filter_icon"
+                android:layout_height="@dimen/sort_filter_icon"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_filter_funnel" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text="@string/filter"
+                android:textColor="@color/black"
+                android:textSize="9sp" />
+
+            <!-- Статус фильтра -->
+            <TextView
+                android:id="@+id/tvFilterStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/anonymous_pro_regular"
+                android:text=""
+                android:textColor="@color/black"
+                android:textSize="9sp"
+                android:alpha="0.7" />
+        </LinearLayout>
+
+        <!-- Кнопка сброса фильтра -->
+        <ImageView
+            android:id="@+id/btnClearFilter"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="4dp"
+            android:src="@drawable/ic_clear"
+            android:contentDescription="Сбросить фильтр"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerCatalog"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="8dp"
+        tools:listitem="@layout/item_product_grid" />
+
+    <include
+        android:id="@+id/includeFooter"
+        layout="@layout/include_app_footer" />
+</LinearLayout>

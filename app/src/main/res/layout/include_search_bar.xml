@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/searchRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="15dp">
+
+    <EditText
+        android:id="@+id/searchEditText"
+        android:layout_width="@dimen/search_width"
+        android:layout_height="@dimen/search_height"
+        android:background="@drawable/bg_search_box"
+        android:fontFamily="@font/anonymous_pro_regular"
+        android:hint="@string/search_hint"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        android:textSize="11sp"
+        android:importantForAutofill="no" />
+
+    <ImageView
+        android:id="@+id/searchLoupe"
+        android:layout_width="@dimen/loupe_size"
+        android:layout_height="@dimen/loupe_size"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/cd_search"
+        android:src="@drawable/ic_search_loupe" />
+</LinearLayout>
